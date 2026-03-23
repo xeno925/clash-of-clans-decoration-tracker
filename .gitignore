@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Package manager lock files (keep package-lock.json for npm)
+# node_modules should not be committed
+
+# Build outputs
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
