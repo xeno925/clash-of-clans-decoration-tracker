@@ -1,0 +1,21 @@
+{
+  "name": "clash-of-clans-decoration-tracker",
+  "version": "1.0.0",
+  "description": "A premium web application to track and rank Clash of Clans decorations.",
+  "main": "index.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/USER/clash-of-clans-decoration-tracker.git"
+  },
+  "keywords": [
+    "clash-of-clans",
+    "tracker",
+    "gaming",
+    "vanilla-js"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

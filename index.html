@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="The ultimate interactive tracker for your Clash of Clans decorations. Track progress, rank your favorites, and share your collection!">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-github-username.github.io/clash-of-clans-decoration-tracker/">
+    <meta property="og:title" content="Clash of Clans Decorations Tracker">
+    <meta property="og:description" content="Track your Standard, CWL, and Special Edition decorations with our interactive dashboard and Rank Maker.">
+    <meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHPJQd1huIpcr390hCDSFqZKnN6sYOLanrwg&s">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHPJQd1huIpcr390hCDSFqZKnN6sYOLanrwg&s">
+
+    <title>Clash of Clans Decorations Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode">
+            <span class="sun-icon">☀️</span>
+            <span class="moon-icon">🌙</span>
+        </div>
+        <div class="header-content">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHPJQd1huIpcr390hCDSFqZKnN6sYOLanrwg&s" alt="Clash of Clans" class="header-logo">
+            <h1 class="main-title">Decorations Tracker</h1>
+            <p class="subtitle">Ultimate tracking for Standard, CWL & Special Edition decorations</p>
+            
+            <!-- Model 1.3: Refined Dashboard -->
+            <div class="stats-dashboard">
+                <div class="duplicate-toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="exclude-duplicates-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Exclude<br>Duplicate</span>
+                </div>
+
+                <div class="stat-card progress-card" title="Overall acquisition progress">
+                    <span class="stat-label">Total Progress <span id="progress-percent">0%</span></span>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="total-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-stats-row">
+                        <div class="stat-box">
+                            <span class="stat-number" id="stat-total">0</span>
+                            <span class="stat-text">TOTAL</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="stat-owned">0</span>
+                            <span class="stat-text">OWNED</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="stat-missing">0</span>
+                            <span class="stat-text">MISSING</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card tier-list-card" id="toggle-tier-maker">
+                <div class="stat-label">
+                    <span>Rank Your Decorations :)</span>
+                </div>
+                <div class="tier-card-body">
+                    <button class="rank-maker-btn">Open Rank maker</button>
+                    <p class="rank-subtitle">Rank the Decorations in Different Tiers !</p>
+                </div>
+            </div>
+            </div>
+
+            <!-- Model 1.2: Search and Filter UI -->
+            <div class="search-section">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search decorations...">
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="missing">Missing</button>
+                    <button class="filter-btn" data-filter="acquired">Acquired</button>
+                </div>
+                <!-- Model 4.1: Sorting Controls -->
+                <div class="sort-control">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select" class="clash-select">
+                        <option value="default">Oldest to Newest</option>
+                        <option value="reverse">Newest to Oldest</option>
+                        <option value="name">Name</option>
+                    </select>
+                </div>
+            </div>
+
+            <nav class="tabs">
+                <button class="glow-btn active" data-target="standard">Standard Decorations</button>
+                <button class="glow-btn" data-target="cwl">Clan War League</button>
+                <button class="glow-btn" data-target="special">Special Edition</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Standard Decorations -->
+        <section id="standard" class="category active">
+            <h2>Standard Decorations</h2>
+            <div class="table-container">
+                <table id="standard-table">
+                    <thead>
+                        <tr>
+                            <th>Decoration</th>
+                            <th>Cost</th>
+                            <th>Number<br>Available</th>
+                            <th>Experience<br>Required</th>
+                            <th>Town Hall<br>Required</th>
+                            <th>Availability</th>
+                            <th>Acquired <input type="checkbox" class="select-all-checkbox" data-category="std" title="Select All Standard"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="standard-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CWL Decorations -->
+        <section id="cwl" class="category">
+            <h2>Clan War League Decorations</h2>
+            <div class="table-container">
+                <table id="cwl-table">
+                    <thead>
+                        <tr>
+                            <th>Decoration</th>
+                            <th>Cost</th>
+                            <th>Number<br>Available</th>
+                            <th>War League<br>Required</th>
+                            <th>Description</th>
+                            <th>Acquired <input type="checkbox" class="select-all-checkbox" data-category="cwl" title="Select All CWL"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cwl-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Special Edition Decorations -->
+        <section id="special" class="category">
+            <h2>Special Edition Decorations</h2>
+            <div class="table-container">
+                <table id="special-table">
+                    <thead>
+                        <tr>
+                            <th>Decoration</th>
+                            <th>Availability</th>
+                            <th>Number Available</th>
+                            <th>Acquired <input type="checkbox" class="select-all-checkbox" data-category="sp" title="Select All Special"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="special-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Model 2.1: In-Page Tier List (Integrated into tabs in 3.1) -->
+        <section id="tier-list-container" class="category">
+            <div class="tier-board-wrapper">
+                <i class="fas fa-sync-alt reset-tier-icon" id="reset-tier-icon" title="Reset All Decorations"></i>
+                <div class="tier-board">
+                <div class="tier-row" data-tier="S">
+                    <div class="tier-label s-tier">S</div>
+                    <div class="tier-dropzone"></div>
+                    <div class="tier-controls"><i class="fas fa-cog"></i><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="tier-row" data-tier="A">
+                    <div class="tier-label a-tier">A</div>
+                    <div class="tier-dropzone"></div>
+                    <div class="tier-controls"><i class="fas fa-cog"></i><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="tier-row" data-tier="B">
+                    <div class="tier-label b-tier">B</div>
+                    <div class="tier-dropzone"></div>
+                    <div class="tier-controls"><i class="fas fa-cog"></i><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="tier-row" data-tier="C">
+                    <div class="tier-label c-tier">C</div>
+                    <div class="tier-dropzone"></div>
+                    <div class="tier-controls"><i class="fas fa-cog"></i><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="tier-row" data-tier="D">
+                    <div class="tier-label d-tier">D</div>
+                    <div class="tier-dropzone"></div>
+                    <div class="tier-controls"><i class="fas fa-cog"></i><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down"></i></div>
+                </div>
+            </div>
+            
+            <div class="tier-repository-container collapsed">
+                <div class="repository-header">
+                    <div class="repo-title">
+                        <i class="fas fa-home"></i> Home Village Decorations
+                    </div>
+                    <button id="toggle-repo-view" class="toggle-btn-sm">Expand</button>
+                </div>
+                <div class="tier-dropzone repository-dropzone" id="tier-repo">
+                    <!-- Images populated by JS -->
+                </div>
+            </div>
+
+            <!-- Model 3.4: Tier Definitions -->
+            <div class="tier-definitions">
+                <h3>Tier Definitions (Decorations):</h3>
+                <div class="def-grid">
+                    <div class="def-item"><span class="def-label s-tier">S Tier</span> — <strong>Legendary / Must Get</strong><p>Extremely rare, high-prestige decorations that define account value. Unique designs or limited-time exclusives that most players don’t have.</p></div>
+                    <div class="def-item"><span class="def-label a-tier">A Tier</span> — <strong>Really Cool</strong><p>Visually impressive and highly desirable decorations. Not the rarest, but still stand out strongly in base design.</p></div>
+                    <div class="def-item"><span class="def-label b-tier">B Tier</span> — <strong>Good / Underrated</strong><p>Solid decorations that look great but are often overlooked. Good value picks for creative base aesthetics.</p></div>
+                    <div class="def-item"><span class="def-label c-tier">C Tier</span> — <strong>Average</strong><p>Decent decorations that neither stand out nor look bad. Commonly used as fillers in base layouts.</p></div>
+                    <div class="def-item"><span class="def-label d-tier">D Tier</span> — <strong>Trash / Common</strong><p>Very low visual appeal or overly common. Adds little to no value to base aesthetics.</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Reset Confirmation Modal -->
+    <div id="reset-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Confirm Reset</h3>
+            </div>
+            <p>Are you sure you want to reset the Tier List? All decorations will move back to the repository.</p>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="modal-btn cancel">Cancel</button>
+                <button id="modal-confirm" class="modal-btn confirm">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
